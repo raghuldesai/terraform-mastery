@@ -1,0 +1,58 @@
+To access MySQL on Ubuntu, the process depends on whether you are connecting to a local server (installed on your machine) or a remote server (like the RDS instance you were configuring earlier).
+
+1. Install the MySQL Client
+First, ensure you have the client tools installed. Open your terminal and run:
+
+Bash
+sudo apt update
+sudo apt install mysql-client -y
+2. Accessing a Local MySQL Server
+If MySQL is installed on the same Ubuntu machine you are using, you typically connect using the root user.
+
+Log in:
+
+Bash
+sudo mysql -u root
+Note: On modern Ubuntu installations, sudo is often required to log in as root via the auth_socket plugin.
+
+Using a password (if configured):
+
+Bash
+mysql -u root -p
+3. Accessing a Remote Server (e.g., AWS RDS)
+To connect to an external database (like your prod-db), you need the Endpoint, the Username, and the Password.
+
+The Command Syntax:
+
+Bash
+mysql -h <your-rds-endpoint> -P 3306 -u adminuser -p
+-h: The host address (the long URL found in the AWS Console).
+
+-P: The port (default is 3306).
+
+-u: The master username you defined in Terraform.
+
+-p: This prompts you to enter your password securely.
+
+
+4. Basic MySQL Commands
+Once you are logged in (you will see the mysql> prompt), here are the most common commands to get started:
+
+Action,Command
+List Databases,SHOW DATABASES;
+Enter a Database,USE mydb;
+List Tables,SHOW TABLES;
+Check Current User,SELECT user();
+Exit,exit; or \q
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Troubleshooting Common Connection Issues:
+
+If you cannot connect to your RDS instance from Ubuntu, check these three "usual suspects":
+
+1. Security Group: Ensure the Security Group attached to your RDS instance has an Inbound Rule allowing traffic on port 3306 from your Ubuntu machine's IP address.
+
+2. Public Access: Since your Terraform code had publicly_accessible = true, the DB must be in a subnet with an Internet Gateway.
+
+3. The "db.t2" Error: If you haven't fixed the instance class error from your previous message, the database won't exist yet! Ensure you've successfully run terraform apply with a supported class like db.t3.medium

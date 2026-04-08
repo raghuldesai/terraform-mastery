@@ -16,10 +16,6 @@ creds.txt
 crash.log
 
 <<<<<<< HEAD
-=======
-# Sensitive variable files
-*.tfvars
-*.tfvars.json
 
 >>>>>>> 52902f6b2816dd4ce8733376d066b976c6a0981d
 # Secret files

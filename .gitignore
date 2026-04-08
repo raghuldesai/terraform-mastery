@@ -1,0 +1,16 @@
+creds.txt
+# Local .terraform directories
+**/.terraform/*
+.terraform.lock.hcl
+
+# .tfstate files
+*.tfstate
+*.tfstate.*
+*.pem
+*.ppk
+
+# Crash logs
+crash.log
+
+# Secret files
+.env

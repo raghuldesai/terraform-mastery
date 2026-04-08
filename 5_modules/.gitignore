@@ -1,0 +1,26 @@
+creds.txt
+# Local .terraform directories
+**/.terraform/*
+.terraform.lock.hcl
+
+# .tfstate files
+*.tfstate
+*.tfstate.*
+<<<<<<< HEAD
+=======
+*.pem
+*.ppk
+>>>>>>> 6874ed3 (Terraform modules learning update)
+
+# Crash logs
+crash.log
+
+# Sensitive variable files
+<<<<<<< HEAD
+*.tfvars
+*.tfvars.json
+
+=======
+>>>>>>> 6874ed3 (Terraform modules learning update)
+# Secret files
+.env
